@@ -625,6 +625,8 @@
             [else (fail (at (peek)) "expected [ or contains after the phase name")]))]
         [(member (it-text (peek)) '("workflow" "about" "include"))
          (append (raw (take!)) (raw (take!)))]
+        [(and (word? "author") (group? (peek 1)))
+         (append (raw (take!)) (take-group 'fields))]
         [(word? "import")
          (define import (take!))
          (define verbose

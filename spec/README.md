@@ -17,6 +17,7 @@ have their own sections; they do not introduce additional language forms.
 | Verbose and mixed syntax | [Equivalent spellings and normalization](verbose-syntax.md), including preservation of source locations, comments, and parentheses. |
 | Source and core behavior | [Language rules and reference behavior](first-slice.md): files, names, values, procedures, phases, assignments, expressions, control flow, and structural checks. |
 | Human explanation | [Descriptions](descriptions.md): optional `about` Markdown attached to workflows, phases, stages, and procedures. |
+| Authorship | [Workflow authors](first-slice.md#workflow-authors) and their contributions to the written method. |
 | Interfaces | [Interface entries](interfaces.md): required and optional entries, defaults, value kinds, unknown permissions, nested parts, inheritance, conditions, and per-item requirements. |
 | Libraries and local files | [Libraries](libraries.md): repository layout, pinned imports, includes, dependency rules, and documentation links for tools. |
 | Stages and state | [Paired stages and state locations](stage-state.md): entry and exit state, performers, input and return locations, and declared changes. |

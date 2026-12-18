@@ -11,6 +11,16 @@ works with language version `0.2`. Each release tag is `v` followed by the versi
 The Racket package catalog offers only the latest release; earlier releases
 remain available from their GitHub tags and releases.
 
+## 0.3 — 2026-12-18
+
+### Added
+
+- The workflow header accepts one `author` declaration per author, with a required name and optional ORCID, affiliation, and contribution. The same person can also be a performer. A stage or call using `by` still needs a separate `performer` declaration.
+
+### Changed
+
+- The Racket `workflow-model` constructor takes `authors` as its final argument. `workflow-model-authors` returns a list of `author-model` records in source order, or an empty list for workflows without credits.
+
 ## 0.2 — 2026-11-09
 
 ### Added

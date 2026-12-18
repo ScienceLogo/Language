@@ -15,7 +15,7 @@
 *)
 
 (* Files. A fragment's role is determined by the file that includes it. *)
-workflow-file = header, [ workflow-title ], [ description ], { import }, { workflow-form }, EOF ;
+workflow-file = header, [ workflow-title ], [ description ], { author }, { import }, { workflow-form }, EOF ;
 library-file = header, "library", declaration-name, [ library-language ], "[", { library-form }, "]", EOF ;
 library-language = "language", text ; (* a two-part language version, such as "0.2" *)
 interface-file = header, interface, EOF ;
@@ -24,6 +24,8 @@ library-fragment = header, { procedure | interface | include }, EOF ;
 header = ? first line, trimmed, is exactly #lang sciencelogo ? ;
 workflow-title = "workflow", text ;
 description = "about", text ;
+author = "author", "[", author-field, { author-field }, "]" ;
+author-field = ( "name" | "orcid" | "affiliation" | "contribution" ), "=", text ;
 workflow-form = procedure | interface | include | performer | resource
               | proposition | phase | obligation | file-provisions | command ;
 library-form = procedure | interface | include | import ;

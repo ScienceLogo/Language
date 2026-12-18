@@ -122,11 +122,13 @@ Definitions may appear after their uses.
    (list (bold "Form") (bold "Where it belongs") (bold "Purpose"))
    (list (tt "workflow \"title\"") "First form of an entry workflow"
          "Names the method; at most one per file")
-   (list (tt "about \"Markdown text\"") "After the optional workflow title, before imports"
+   (list (tt "about \"Markdown text\"") "After the optional workflow title, before authors and imports"
          "Describes the workflow; also attaches to phases, stages, and procedures")
+   (list (tt "author [name = \"...\" ...]") "After the optional title and description, before imports"
+         "Credits one author of the written workflow")
    (list (tt "library name language \"0.2\" [ ... ]") (tt "library.rkt") "Declares reusable procedures and record interfaces; the language version is optional")
    (list (tt "import \"Git URL\" at \"tag\" as alias")
-         "After an optional workflow title and description, before method forms; or directly in a library"
+         "After any title, description, and authors, before method forms, or directly in a library"
          "Loads a pinned library")
    (list (tt "include \"relative/path.rkt\"")
          "Top level of a workflow or library file"
@@ -166,7 +168,7 @@ assumptions, limits, or how to interpret results when that helps a reader.
 @(tabular #:style 'boxed
   (list
    (list (bold "What it describes") (bold "Where to place about"))
-   (list "Workflow" "After its optional title, before imports and other forms")
+   (list "Workflow" "After its optional title, before authors, imports, and other forms")
    (list "Procedure" "After its name and inputs, before its opening bracket")
    (list "Phase" "After its name, before its list of stages and phases")
    (list "Simple stage" "Immediately after its stage header")
@@ -218,6 +220,46 @@ To describe a group of stages, use a phase (@secref["phases"]).
 The @hyperlink[(source-file-url "spec/descriptions.md")]{description contract}
 records these rules and the workflow model accessors.
 
+@section[#:tag "workflow-authors"]{Credit the authors of a workflow}
+
+Write one @tt{author} declaration per person in the order you want the
+credits to appear. Put them in the entry file after any @tt{workflow} title
+and @tt{about} description, before imports and method forms. You can omit
+them all. The names and ORCID in this example are illustrative.
+
+@code-example|{
+workflow "Estimate a pendulum's period"
+author [
+  name = "Ari Li"
+  orcid = "0000-0000-0000-0001"
+  affiliation = "Example Physics Lab"
+  contribution = "Designed the timing protocol."
+]
+author [name = "Sam Rivera" contribution = "Wrote the calculation."]
+}|
+
+Each author needs a @tt{name}. You can add @tt{orcid}, @tt{affiliation},
+and @tt{contribution} in any order. Use each field at most once and supply
+nonblank quoted text. The reader preserves the ORCID as written without
+checking its format or ownership.
+
+An author may also perform a step. For example, to credit Lee and assign a
+step to Lee, declare both roles.
+
+@code-example|{
+author [name = "Lee" contribution = "Designed the timing protocol."]
+performer Lee [kind = "human"]
+stage Plan by Lee from state [information = []]
+  do choose-count into information.swings
+end stage with state [information = [swings = unknown]]
+to choose-count [output 10]
+}|
+
+Only the @tt{performer} declaration makes @tt{by Lee} valid. Only the
+@tt{author} declaration adds Lee to the credits. See @secref["stages"] for
+performer rules and the @hyperlink[(source-file-url "examples/workflow-authors.rkt")]{complete example}
+for a workflow with a separate analyst.
+
 @section{Where to find each form}
 
 @(tabular #:style 'boxed
@@ -226,6 +268,9 @@ records these rules and the workflow model accessors.
    (list (secref "descriptions")
          (tt "about \"Markdown text\"")
          "Optional explanation attached to a workflow, phase, stage, or procedure")
+   (list (secref "workflow-authors")
+         (tt "author [name = \"...\" ...]")
+         "Workflow credits and contributions")
    (list (secref "values")
          (tt "numbers, text, true, false, unknown, lists, records")
          "Values used by runnable forms")

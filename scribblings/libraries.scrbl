@@ -14,8 +14,9 @@ library imports. Included workflow files do not use Git.
 @section{Split one workflow across files}
 
 Every included file begins with @tt{#lang sciencelogo}. Its path starts at the
-directory of the file containing @tt{include}. An included workflow file has
-no workflow title or import and can include more files. For example, these
+directory of the file containing @tt{include}. Keep the workflow title,
+description, authors, and imports in the entry file. An included workflow
+file can include more files. For example, these
 three files are loaded from @tt{method.rkt}:
 
 @tt{method.rkt}:

@@ -442,6 +442,7 @@ continue to group a whole calculation when needed.
 | `library hello-world [ … ]` | `library hello-world [ … ]` |
 | `workflow "Pendulum experiment"` | `workflow "Pendulum experiment"` |
 | `about "Compare pendulum periods at different swing sizes."` | `about "Compare pendulum periods at different swing sizes."` |
+| `author [name = "Ari Li"]` | `author [set name to "Ari Li"]` |
 
 Library layout, alias visibility, version selection, transitive imports,
 and relative include paths follow the existing library contract. Importing

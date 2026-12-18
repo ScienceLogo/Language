@@ -201,7 +201,14 @@ the last command or mapping of its section. A phase lists its member stage
 and phase identifiers in order, links to each with @tt{groups}, and records
 its parent phase. Optional @tt{about} descriptions retain their owning workflow, phase, stage, or
 procedure, Markdown text, and source location. They introduce no activities
-or assessment conditions; see @secref["descriptions"]. Explicit state stages
+or assessment conditions; see @secref["descriptions"].
+
+@tt{workflow-model-authors} returns the credits in source order, or an empty
+list. Each @tt{author-model} holds the name, ORCID, affiliation, contribution,
+and source location. Missing optional fields are @tt{#f}. Authorship has no
+effect on structural checks. See @secref["workflow-authors"].
+
+Explicit state stages
 retain their entry and exit records; state calls retain input-location
 mappings and the return location. A call
 links to its procedure with @tt{invokes}; named

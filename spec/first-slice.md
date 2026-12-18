@@ -74,6 +74,39 @@ The second stage can use `plan` because both stages are in the same workflow fil
 Calling `do Review` would try to call a procedure named `Review`; it does not call
 the stage.
 
+## Workflow authors
+
+Use one `author` declaration per author of the written workflow.
+
+```text
+workflow "Estimate a pendulum's period"
+about "Divide the time for ten swings by ten."
+author [
+  name = "Ari Li"
+  orcid = "0000-0000-0000-0001"
+  affiliation = "Example Physics Lab"
+  contribution = "Designed the timing protocol."
+]
+author [name = "Sam Rivera" contribution = "Wrote the calculation."]
+```
+
+The names and ORCID above are illustrative. The entry file may have zero or
+more authors after its optional title and `about`, before imports and method
+forms. An untitled workflow may begin with `author`. The word remains available
+as an ordinary identifier in other contexts, including a record field.
+
+Each declaration requires `name`. The fields `orcid`, `affiliation`, and
+`contribution` are optional. Fields may appear in any order, once each.
+The reader rejects other keys and requires a nonblank quoted string for
+each supplied value. It preserves the decoded text, including whitespace.
+It does not check ORCID format or ownership. A contribution is free text.
+
+An author credit creates no binding, activity, or assessment condition.
+Only a [performer declaration](stage-state.md#performers) can supply a
+performer for `by`. When an author also carries out a step, declare both
+roles separately. The interpreter skips author declarations.
+See the [complete example](../examples/workflow-authors.rkt).
+
 ## Phases
 
 A phase groups stages, and smaller phases, under one name and an optional
@@ -123,8 +156,8 @@ phase, description, and source location.
 
 ## Files and libraries
 
-Imports belong at the top of the workflow file, after an optional title and
-`about` description and before method forms:
+Workflow imports follow any title, `about` description, and author declarations.
+They precede all method forms.
 
 ```text
 workflow "Try a library"
@@ -158,8 +191,8 @@ each resolved revision and rejects import cycles.
 
 A workflow can also use `include "relative/path.rkt"` at top level. An included
 workflow file can contain top-level commands, stages, procedures, record
-interfaces, `must` declarations, and more includes. It has no `workflow` title
-or `import`: the entry file supplies the one title and its imports. Each include
+interfaces, `must` declarations, and more includes. Only the entry file can
+supply the workflow title, description, authors, and imports. Each include
 path is resolved relative to the file containing it. For example, an include
 in `methods/measure.rkt` can load `../shared/period.rkt`. Local includes do
 not depend on Git or on a repository boundary. Included files begin with
@@ -292,7 +325,7 @@ versions or judge scientific adequacy.
 
 The Racket module `sciencelogo/workflow-model` provides `read-workflow-model` for an
 investigation file and `read-interface-model` for an interface file. The first returns
-separate records for the workflow, phases, stages, procedures, activities, named input and
+separate records for the workflow, authors, phases, stages, procedures, activities, named input and
 result slots, imports, interface claims, and typed relations. Method elements carry source
 locations. Stages, phases, and procedures also record where they end: just after the closing
 `]` of a procedure or phase, after the closing state of a paired stage, and after the last

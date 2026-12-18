@@ -66,6 +66,8 @@ Its fields are open: @tt{performer researcher []} is valid, and a workflow
 can add fields such as @tt{kind} or @tt{role} when useful. The name is a
 reference to this object, not a quoted label.
 Its fields use ordinary dotted access, such as @tt{researcher.role}.
+If a performer also wrote the workflow, credit them separately with
+@tt{author}. See @secref["workflow-authors"] for an example of both roles.
 
 A paired stage may give its calls a default performer with @tt{by name}.
 A call may use @tt{by another-name} to override that default. Every call

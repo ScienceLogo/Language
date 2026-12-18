@@ -46,6 +46,10 @@ default. A stage without calls may omit `by`. The closing `end stage` does
 not name a performer because it only declares the resulting state. The simple
 `stage name` header does not accept `by`.
 
+[Workflow authors](first-slice.md#workflow-authors) receive credit for the
+written method. A matching author name cannot satisfy `by`. Declaring a
+performer gives no automatic author credit.
+
 ## Location-based calls
 
 ```text

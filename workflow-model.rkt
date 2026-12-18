@@ -12,6 +12,7 @@
          read-interface-model
          (struct-out source-ref)
          (struct-out description-model)
+         (struct-out author-model)
          (struct-out workflow-model)
          (struct-out stage-model)
          (struct-out phase-model)
@@ -34,9 +35,10 @@
 ;; These records describe a method. They do not report that any activity occurred.
 (struct source-ref (source line column position) #:transparent)
 (struct description-model (text source) #:transparent)
+(struct author-model (name orcid affiliation contribution source) #:transparent)
 (struct workflow-model (id title source revision procedures stages activities items
                            relations imports implementations conditions performers resources
-                           propositions mappings description phases) #:transparent)
+                           propositions mappings description phases authors) #:transparent)
 ;; source is where an element starts; end is just after its last character.
 (struct stage-model (id name parent source entry exit performer description end) #:transparent)
 (struct phase-model (id name members parent source description end) #:transparent)
@@ -111,6 +113,15 @@
   (unless (eq? (node-kind tree) 'workflow)
     (error 'read-workflow-model "~a is not a ScienceLogo investigation" source))
   (define forms (node-children tree))
+  (define authors
+    (for/list ([form (in-list forms)] #:when (eq? (node-kind form) 'author))
+      (define fields (car (node-children form)))
+      (define credit
+        (for/hasheq ([entry (in-list (node-children fields))])
+          (values (node-value entry) (node-value (car (node-children entry))))))
+      (author-model (hash-ref credit 'name) (hash-ref credit 'orcid #f)
+                    (hash-ref credit 'affiliation #f) (hash-ref credit 'contribution #f)
+                    (origin (node-at form)))))
   ;; Resolved imports and imported definitions contribute to the method identity.
   ;; The latter also captures transitive library dependencies after expansion.
   (define revision
@@ -746,7 +757,7 @@
                   (reverse procedures) (reverse stages) (reverse activities) (reverse items)
                   (reverse relations) (reverse imports)
                   (reverse implementations) (reverse conditions) performers resources
-                  propositions mappings (description-of tree) phases))
+                  propositions mappings (description-of tree) phases authors))
 
 (define (read-interface-model path)
   (define source (path->string (path->complete-path path)))

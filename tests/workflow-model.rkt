@@ -53,6 +53,7 @@
                    (string-append
                     "#lang sciencelogo\n"
                     "workflow \"Plan a timing\"\n"
+                    "author [name = \"Ari Li\"]\n"
                     "import ~s at \"v1\" as timing\n"
                     "import ~s at \"v1\" as second\n"
                     "do timing.plan as plan print plan\n"
@@ -323,6 +324,7 @@
   (with-tagged-library
    (lambda (path)
      (define imported (read-workflow-model path))
+     (check-equal? (map author-model-name (workflow-model-authors imported)) '("Ari Li"))
      (define library-import (first (workflow-model-imports imported)))
      (define library-procedure (first (workflow-model-procedures imported)))
      (define call

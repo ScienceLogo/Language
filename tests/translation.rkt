@@ -77,6 +77,8 @@
                   "import library from \"file:///tmp/lib\" at \"v1\" as lib")
                  ("library hello-world [to greeting [output \"Hello, world!\"]]"
                   "library hello-world [to greeting [output \"Hello, world!\"]]")
+                 ("author [name = \"Ari Li\" contribution = \"Design\"]"
+                  "author [set name to \"Ari Li\" set contribution to \"Design\"]")
                  ("performer observer [kind = \"human\"]" "performer observer [set kind to \"human\"]")
                  ("resource timings [path = \"timings.csv\"]" "resource timings [set path to \"timings.csv\"]")
                  ("elapsed = timings.elapsed" "set elapsed to elapsed of timings")

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "v0.2 - Phases, end positions, and Git-free includes"
+message: "v0.3 - Workflow authorship and contributions"
 title: "ScienceLogo: a language for scientific workflows in the AI era"
 type: software
-version: "0.2"
+version: "0.3"
 authors:
   - given-names: Riccardo
     family-names: Boero

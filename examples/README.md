@@ -11,6 +11,8 @@ syntax is defined in [Language rules and reference behavior](../spec/first-slice
 The [return-a-plan example](return-a-plan.rkt) shows a procedure returning a named
 result to its caller. The [pendulum method](pendulum-method.rkt) uses that syntax to
 print a timing plan; it does not perform a measurement.
+The [workflow authors example](workflow-authors.rkt) credits two people for
+the method and assigns a calculation to a separately declared performer.
 The [verbose method example](verbose-method.rkt) calculates a period using the
 equivalent word-based syntax. Compact and verbose forms can mix in one file.
 The [assessor self-description](meta-assessor/README.md) is also runnable. It shows

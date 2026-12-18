@@ -57,6 +57,7 @@
 (with-method valid-source
   (lambda (path)
     (define method (read-workflow-model path))
+    (check-equal? (workflow-model-authors method) '())
     (check-equal? (map stage-model-name (workflow-model-stages method))
                   '("Analyze"))
     (check-not-false (stage-model-entry (first (workflow-model-stages method))))
@@ -124,6 +125,37 @@
         "#lang sciencelogo\nperformer researcher [\"scientist\"]\n")
 (reject #rx"expected a performer name"
         (string-replace valid-source "by researcher" "by \"scientist\""))
+
+;; Authorship neither supplies a default nor resolves a stage or call's by.
+(define (credited-method stage-by call-by [declarations ""])
+  (string-append
+   "#lang sciencelogo\nauthor [name = \"checker\"]\n"
+   declarations
+   "to ready [output true]\n"
+   "stage Check " stage-by "from state [information = []]\n"
+   "do ready " call-by "into information.ready\n"
+   "end stage with state [information = [ready = unknown]]\n"))
+(reject #rx"state-changing call needs a performer" (credited-method "" ""))
+(reject #rx"state-changing call needs a performer"
+        (credited-method "" "" "performer checker []\n"))
+(reject #rx"unknown performer checker" (credited-method "by checker " ""))
+(reject #rx"unknown performer checker" (credited-method "" "by checker "))
+(reject #rx"unknown performer checker"
+        (credited-method "by observer " "by checker " "performer observer []\n"))
+
+;; The same spelling can occur in both roles when each is declared.
+(for ([stage-by '("by checker " "")] [call-by '("" "by checker ")])
+  (with-method (credited-method stage-by call-by "performer checker []\n")
+    (lambda (path)
+      (define model (read-workflow-model path))
+      (check-equal? (map author-model-name (workflow-model-authors model)) '("checker"))
+      (define checker (first (workflow-model-performers model)))
+      (check-equal? (performer-model-name checker) 'checker)
+      (check-equal?
+       (for/list ([link (in-list (workflow-model-relations model))]
+                  #:when (eq? (relation-model-kind link) 'performed-by))
+         (relation-model-to link))
+       (list (performer-model-id checker))))))
 
 (with-method
  (string-append

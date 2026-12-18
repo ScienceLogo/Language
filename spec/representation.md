@@ -68,6 +68,12 @@ pendulum.
   definition must be reported as ambiguous. The Racket model stores
   stage, interface, and library names as strings in their named fields; this
   storage choice does not make a quoted string a source-language identifier.
+- **Workflow authors.** Preserve each [author](first-slice.md#workflow-authors)
+  in source order, including repeated names. Keep the decoded fields and the
+  location of each `author` keyword. The Racket accessor `workflow-model-authors`
+  returns a list of `author-model` records with `name`, `orcid`, `affiliation`,
+  `contribution`, and `source`. Absent fields are `#f` and an uncredited
+  workflow has an empty list. Authorship and performer references are independent.
 - **Human explanation.** Preserve each optional `about` description as Markdown
   text after ordinary string decoding, with its owning workflow, stage, or
   procedure and its own source location. Keep absent and empty descriptions

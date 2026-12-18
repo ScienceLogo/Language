@@ -37,7 +37,7 @@ about "Prepare and check the timing plan."
 
 | Owner | Placement |
 | --- | --- |
-| Workflow | At the start of the file, after its optional `workflow "title"` and before imports and method forms. Without a title, `about` may be the first form. |
+| Workflow | At the start of the file, after its optional `workflow "title"` and before authors, imports, and method forms. Without a title, `about` may be the first form. |
 | Procedure | After its name and inputs, before the opening `[` of its body. This also applies to procedures in libraries and included files. An `about` inside the brackets is an error. |
 | Phase | After `phase name`, before the bracketed list or verbose `contains`. |
 | Simple stage | Immediately after `stage name`. |

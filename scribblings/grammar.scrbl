@@ -162,11 +162,16 @@ description, which must retain the shape defined in @secref["uncertainty"].
 
 The file's role determines which declarations are allowed. A workflow title
 is optional and appears only first. A workflow's optional @tt{about} follows
-that title and precedes imports. Workflow imports precede other forms.
+that title. Author declarations come next, followed by imports and then
+method forms. In the entry header, @tt{author} followed by @tt{[} introduces
+one credit. Elsewhere @tt{author} remains available as an identifier.
+See @secref["workflow-authors"] for the required and optional fields.
+
 A library's optional @tt{language "0.2"} follows its name, before
 @tt{[}. Library imports belong directly in the root library
-block. Included workflow fragments have no title or imports; included library
-fragments contain only procedures, interfaces, and further includes.
+block. Included workflow fragments omit the workflow title, description,
+authors, and imports. Included library fragments contain only procedures,
+interfaces, and further includes.
 A file beginning with an interface and continuing with other forms is a
 workflow with an inline interface. A file containing only that declaration
 is a standalone interface.

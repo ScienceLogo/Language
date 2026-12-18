@@ -120,7 +120,7 @@ The type declaration @tt{duration is a number} belongs inside an interface;
 @tt{is duration a number} asks a question about a value.
 @tt{interface}, @tt{version}, @tt{extends}, @tt{must}, @tt{must do name},
 @tt{include}, @tt{library}, @tt{performer}, @tt{resource}, @tt{hypothesis},
-@tt{assumption}, @tt{conclusion}, @tt{workflow}, and @tt{about} stay shared.
+@tt{assumption}, @tt{conclusion}, @tt{workflow}, @tt{about}, and @tt{author} stay shared.
 Their fields can use either assignment spelling at every depth.
 The existing @tt{implements "file.rkt" as alias [provide ... by "..."]}
 file-reference form also stays shared.

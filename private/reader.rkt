@@ -589,6 +589,31 @@
             (read-error source (current) "only one about description is allowed per named part"))
           (list (node 'about text '() at)))
         '()))
+  ;; Only "author [" in the entry header introduces a credit. Workflows can
+  ;; still use author as a variable, procedure name, or bibliographic field.
+  (define (parse-authors)
+    (let loop ([backward '()])
+      (cond
+        [(and (eq? (token-kind (current)) 'word)
+              (string=? (token-value (current)) "author")
+              (eq? (token-kind (vector-ref tokens (add1 index))) 'open))
+         (define at (advance!))
+         (define fields (object-value (parse-atom #f #f) "author needs named fields"))
+         (define entries (node-children fields))
+         (for ([entry (in-list entries)])
+           (define key (node-value entry))
+           (unless (memq key '(name orcid affiliation contribution))
+             (read-error source (node-at entry) (format "unknown author field ~a" key)))
+           (define value (car (node-children entry)))
+           (unless (and (eq? (node-kind value) 'literal)
+                        (string? (node-value value))
+                        (non-empty-string? (string-trim (node-value value))))
+             (read-error source (node-at value)
+                         (format "author ~a needs nonblank quoted text" key))))
+         (unless (findf (lambda (entry) (eq? (node-value entry) 'name)) entries)
+           (read-error source at "author needs a name"))
+         (loop (cons (node 'author #f (list fields) at) backward))]
+        [else (reverse backward)])))
   (define (parse-state-stage name performer command in-procedure?)
     (define entry (parse-state-object))
     (let loop ([backward (parse-about)])
@@ -671,6 +696,9 @@
       ["about"
        (read-error source command
                    "about belongs after a workflow title, a procedure's inputs, a stage header, or a phase name")]
+      ["author" #:when (eq? (token-kind (current)) 'open)
+       (read-error source command
+                   "author belongs in the entry workflow header, before imports and method forms")]
       ["phase"
        (unless (and definitions-allowed? (not in-procedure?)
                     (not includes-allowed?) (not imports-allowed?))
@@ -1065,13 +1093,14 @@
                 (advance!)
                 (token-value (expect 'string "a quoted workflow title")))))
        (define description (parse-about))
+       (define authors (parse-authors))
        (define imports
          (let loop ([backward '()])
            (if (and (eq? (token-kind (current)) 'word)
                     (string=? (token-value (current)) "import"))
                (loop (cons (parse-import (advance!)) backward))
                (reverse backward))))
-       (values leading-title imports (append description (parse-to-eof #t #f)))]
+       (values leading-title imports (append description authors (parse-to-eof #t #f)))]
       [(string=? kind "fragment")
        (values #f '() (parse-to-eof #t #t))]
       [(string=? kind "workflow-fragment")
@@ -2375,7 +2404,7 @@
     (for/fold ([visible results]) ([form (in-list forms)])
       (case (node-kind form)
         [(to import interface performer resource proposition implements must-call must-stage-order stage about
-             included-file phase language) visible]
+             author included-file phase language) visible]
         [(state-stage)
          (check-value (second (node-value form)) inputs visible)
          (check-value (third (node-value form)) inputs visible)
@@ -2639,6 +2668,7 @@
     [(stage-reference) (list 'stage-reference (node-value form))]
     [(must-stage-order) (list 'must-stage-order (node-value form))]
     [(about) (list 'about (node-value form))]
+    [(author) (list 'author (node->datum (car (node-children form))))]
     [(phase)
      (list 'phase (node-value form)
            (for/list ([child (in-list (node-children form))]
